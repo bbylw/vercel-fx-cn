@@ -1,0 +1,102 @@
+import SectionHead from "./SectionHead";
+import CodeBlock from "./CodeBlock";
+
+const STEPS = [
+  {
+    step: "01",
+    title: "安装并登录",
+    desc: "安装脚本会将 fx 放入 ~/.local/bin。之后用 Vercel 账号登录，或改用 AI Gateway API 密钥（fx setup）。",
+    code: (
+      <>
+        <span className="text-accent">curl</span> -fsSL https://fx.sh/setup.sh | bash
+        {"\n"}
+        <span className="text-accent">fx</span> login
+      </>
+    ),
+    title2: "bash",
+  },
+  {
+    step: "02",
+    title: "在项目目录运行",
+    desc: "当前目录即成为主工作区。输入点名真实文件与命令的提示词，工具调用会随运行逐条出现在转录里。",
+    code: (
+      <>
+        <span className="text-accent">cd</span> your_project{"\n"}
+        <span className="text-accent">fx</span>
+        {"\n\n"}
+        <span className="text-ink-3">{"# 或运行 /help 浏览交互式命令"}</span>
+      </>
+    ),
+    title2: "bash",
+  },
+  {
+    step: "03",
+    title: "一次性的非交互请求",
+    desc: "不需要会话？用 fx ask 发起单轮请求，适合脚本、CI 与其他程序的编排调用。",
+    code: (
+      <>
+        <span className="text-accent">fx</span> ask{" "}
+        <span className="text-amber">"explain the changes in this repository"</span>
+      </>
+    ),
+    title2: "bash",
+  },
+];
+
+export default function QuickStart() {
+  return (
+    <section id="quickstart" className="relative border-y border-line bg-bg-2 py-24 sm:py-32">
+      <div className="bg-dots mask-fade-y pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
+        <SectionHead
+          index="02"
+          eyebrow="快速开始"
+          title={
+            <>
+              三步，
+              <span className="text-ink-3">从零到第一个回合</span>
+            </>
+          }
+          desc="fx 默认以 auto 权限模式启动：敏感操作先经过自动审查，仍未解决的才弹给你确认。"
+        />
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          {STEPS.map((s, i) => (
+            <div
+              key={s.step}
+              className="reveal flex min-w-0 flex-col rounded-xl border border-line bg-surface p-6"
+              style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+            >
+              <div className="mb-4 flex items-center gap-3">
+                <span className="font-mono text-xs text-accent">{s.step}</span>
+                <span className="h-px flex-1 bg-line" />
+                <span className="h-1.5 w-1.5 rounded-full bg-line-2" />
+              </div>
+              <h3 className="mb-2 text-lg font-semibold">{s.title}</h3>
+              <p className="mb-5 flex-1 text-[13.5px] leading-relaxed text-ink-3">{s.desc}</p>
+              <CodeBlock title={s.title2}>{s.code}</CodeBlock>
+            </div>
+          ))}
+        </div>
+
+        <div className="reveal mt-6 rounded-xl border border-accent/25 bg-accent/5 p-5 sm:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <span className="font-mono text-xs text-accent">TIP</span>
+            <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
+              中断当前回合按 <Kbd>esc</Kbd> 或 <Kbd>ctrl+c</Kbd>；<Kbd>ctrl+o</Kbd> 打开回顾与完整转录；
+              <Kbd>ctrl+x</Kbd> 呼出子代理管理器。输入 <Kbd>/</Kbd> 即可浏览全部命令。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Kbd({ children }: { children: React.ReactNode }) {
+  return (
+    <kbd className="mx-0.5 rounded border border-line-2 bg-bg-2 px-1.5 py-0.5 font-mono text-[11px] text-ink-2">
+      {children}
+    </kbd>
+  );
+}
