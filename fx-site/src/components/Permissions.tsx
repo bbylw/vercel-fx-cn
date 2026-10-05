@@ -13,14 +13,14 @@ const MODES = [
     icon: ShieldCheck,
     name: "auto",
     label: "自动审查",
-    desc: "先应用已存规则，再自动审查剩余调用；审查不可用时回退人工确认。",
+    desc: "日常开发操作直接执行；其余调用交给模型审查，发现问题或无法完成审查时才扣住。",
     highlight: true,
   },
   {
     icon: Unlock,
-    name: "yolo",
+    name: "full-access",
     label: "完全放开",
-    desc: "禁用权限检查与命令沙箱，仅在你愿意失去整个容器时使用。",
+    desc: "禁用 fx 的权限检查（旧的 yolo 仍可用）。仅在你愿意失去整个容器时使用。",
   },
 ];
 
@@ -29,7 +29,7 @@ export default function Permissions() {
     <section id="security" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHead
-          index="05"
+          index="07"
           eyebrow="权限与安全"
           title={
             <>
@@ -37,7 +37,7 @@ export default function Permissions() {
               <span className="text-ink-3">先过权限运行时</span>
             </>
           }
-          desc="读文件、搜索、glob 不需要审批；写入、删除、执行命令与触达工作区之外的路径，都会被拦下来。"
+          desc="读文件、搜索代码与网页、编辑项目内普通文件可直接执行；陌生命令、工作区外的写入与敏感配置会被先审查。"
         />
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
@@ -86,13 +86,14 @@ export default function Permissions() {
                 <span className="font-mono text-ink-2">a</span> 本次会话不再询问（生成会话授权） ·{" "}
                 <span className="font-mono text-ink-2">n</span> 拒绝。授权范围精确等于提示里展示的内容——
                 <span className="font-mono text-ink-2">/permissions remember</span> 可存储确认过的精确规则，
-                <span className="font-mono text-ink-2">/permissions revoke</span> 按 ID 撤销。
+                <span className="font-mono text-ink-2">/permissions revoke</span> 按 ID 撤销，
+                <span className="font-mono text-ink-2">/allowlist</span> 管理持久规则。
               </p>
             </div>
           </div>
 
           <div className="reveal space-y-4" style={{ ["--reveal-delay" as string]: "100ms" }}>
-            <CodeBlock title="~/.fx/settings.json · 持久规则">
+            <CodeBlock title="~/.fx/settings.json · 规则与审查模型">
               <span className="text-ink-3">{"{"}</span>
               {"\n  "}
               <span className="text-accent-2">"permission"</span>
@@ -126,7 +127,11 @@ export default function Permissions() {
               {"\n    "}
               <span className="text-ink-2">{"}"}</span>
               {"\n  "}
-              <span className="text-ink-2">{"}"}</span>
+              <span className="text-ink-2">{"},"}</span>
+              {"\n  "}
+              <span className="text-accent-2">"review_model"</span>
+              <span className="text-ink-2">: </span>
+              <span className="text-amber">"typesafeai/jev"</span>
               {"\n"}
               <span className="text-ink-3">{"}"}</span>
             </CodeBlock>
@@ -155,6 +160,8 @@ export default function Permissions() {
               </div>
               <p className="mt-4 text-[12.5px] leading-relaxed text-ink-3">
                 权限决定命令「能不能跑」，沙箱决定它跑起来之后「能碰什么」。命令审批与扩大沙箱范围是两次独立的确认。
+                审查模型可按供应商配置：网关默认 openai/gpt-5.6-luna，Codex 用 gpt-5.6-luna，Grok 用 grok-4.5；
+                <code className="font-mono">FX_REVIEW_MODEL</code> 可单次覆盖。匹配到规则的调用不走模型审查。
               </p>
             </div>
           </div>

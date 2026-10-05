@@ -2,10 +2,10 @@ import {
   Blocks,
   Boxes,
   Cpu,
-  MemoryStick,
+  Gauge,
+  Image,
   Package,
   SquareTerminal,
-  Type,
   Zap,
 } from "lucide-react";
 import SectionHead from "./SectionHead";
@@ -13,43 +13,43 @@ import SectionHead from "./SectionHead";
 const FEATURES = [
   {
     icon: Package,
-    title: "≈7.8 MiB 单二进制",
+    title: "6.74 MiB 单二进制",
     desc: "为即刻安装而设计，可直接嵌入资源受限环境与代理沙箱，无运行时依赖。",
   },
   {
+    icon: Gauge,
+    title: "启动快 1.6–23×",
+    desc: "v0.0.13 重写了 shell 与退出路径：shell 调用最高快 8.6×，退出版本最高快 44×。",
+  },
+  {
     icon: Zap,
-    title: "瞬时可提示",
-    desc: "fx 冷启动仅需 10 µs，接受输入前不做任何多余工作或 I/O，天生适合程序化调用。",
+    title: "Ultrafast 极速层",
+    desc: "对 Gateway 上符合条件的 OpenAI 模型请求更高价的服务层，启动最高快 23×。",
   },
   {
     icon: Boxes,
-    title: "一等 Wasm 支持",
-    desc: "由 Zig 工具链产出最优的 fx.wasm 构建，进一步压缩体积，网络栈完全可插拔。",
-  },
-  {
-    icon: MemoryStick,
-    title: "极低内存占用",
-    desc: "内存基线仅为个位数 MB，可以在一台机器上并行运行大量 fx 实例。",
+    title: "libfx 嵌入",
+    desc: "发布到 npm 的 libfx 可在 Node.js 与浏览器中运行代理或终端，宿主掌控存储与网络。",
   },
   {
     icon: SquareTerminal,
     title: "Shell 式交互",
-    desc: "默认保留滚动历史、输出克制、极少整屏重绘——形态贴近 Unix shell 而非 TUI IDE。",
+    desc: "命令跑在你的登录 shell 里，别名、函数与 PATH 都如常生效；启动文件只跑一次。",
   },
   {
-    icon: Type,
-    title: "上下文高效",
-    desc: "极小的系统提示词与工具定义，节省 token 成本，换来最优的首字延迟（TTFT）。",
+    icon: Image,
+    title: "视觉与图片",
+    desc: "粘贴图片、`fx ask --image`、`read_file` 读取 PNG/JPEG/GIF/WebP，自动缩放而不改原文件。",
   },
   {
     icon: Blocks,
     title: "小核心 · 大扩展",
-    desc: "通过 skills、plugins 与 MCP 扩展小而稳的核心，以 Unix 哲学对待一切扩展性。",
+    desc: "通过 skills、MCP 与子代理扩展小而稳的核心，以 Unix 哲学对待一切扩展性。",
   },
   {
     icon: Cpu,
     title: "模型无关",
-    desc: "本地推理、AI 网关、直连供应商 API 或订阅——fx 对模型与供应商保持中立。",
+    desc: "Vercel AI Gateway、ChatGPT / Grok 订阅，或你自己的 OpenAI 兼容端点（如 Ollama）。",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function Features() {
               <span className="text-ink-3">快即是优雅</span>
             </>
           }
-          desc="从系统提示词设计到工具与功能集，fx 在每一层都做减法——剩下的每一处都是为了研究与嵌入。"
+          desc="从系统提示词设计到工具与功能集，fx 在每一层都做减法——同时把性能、视觉与嵌入做到能上生产。"
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

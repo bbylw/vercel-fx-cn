@@ -31,7 +31,7 @@ const SCRIPT: Step[] = [
   { kind: "type", text: "为错误路径补一个测试，并运行测试套件" },
   { kind: "push", line: { kind: "tool", ok: true, text: "read src/router.test.ts", detail: "2.2 kB" } },
   { kind: "push", line: { kind: "tool", ok: true, text: "edit src/router.test.ts", detail: "+14 −0" } },
-  { kind: "push", line: { kind: "warn", text: "run_command: bun test — auto 审查通过，等待确认" } },
+  { kind: "push", line: { kind: "warn", text: "shell bun test — 非常规命令，auto 审查通过，等待确认" } },
   { kind: "push", line: { kind: "choices" } },
   { kind: "push", line: { kind: "tool", ok: true, text: "bun test", detail: "25 passed · 312 ms" }, wait: 900 },
   { kind: "hold", ms: 5200 },
@@ -151,7 +151,7 @@ export default function Terminal() {
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         <span className="ml-3 font-mono text-xs text-ink-3">fx — ~/my-project</span>
         <span className="ml-auto hidden font-mono text-[11px] text-ink-3 sm:block">
-          <span className="text-accent">auto</span> · glm-5.2
+          <span className="text-accent">auto</span> · grok-4.7
         </span>
       </div>
 
@@ -181,7 +181,7 @@ export default function Terminal() {
           <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-accent" />
           会话进行中
         </span>
-        <span>esc 中断 · ctrl+o 回顾 · ctrl+x 子代理</span>
+        <span>esc 中断 · ctrl+o 回顾 · ctrl+p 换模型</span>
       </div>
     </div>
   );

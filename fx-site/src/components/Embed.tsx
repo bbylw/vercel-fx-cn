@@ -11,7 +11,7 @@ const SURFACES = [
   {
     icon: FileCode2,
     api: "createFxAgent()",
-    desc: "借助 fx-core.wasm 将代理核心嵌入 JavaScript 宿主环境。",
+    desc: "借助 libfx（fx-core.wasm）将代理核心嵌入 JavaScript 宿主环境。",
   },
   {
     icon: MonitorSmartphone,
@@ -26,7 +26,7 @@ export default function Embed() {
       <div className="glow-violet pointer-events-none absolute -left-40 top-1/3 h-[400px] w-[400px]" />
       <div className="relative mx-auto max-w-6xl px-5 lg:px-8">
         <SectionHead
-          index="04"
+          index="06"
           eyebrow="嵌入 fx"
           title={
             <>
@@ -57,13 +57,50 @@ export default function Embed() {
             ))}
 
             <p className="reveal pt-2 text-[13px] leading-relaxed text-ink-3">
-              WebAssembly SDK 目前为实验性。fx.sh 首页的演示即在浏览器中以 Wasm 运行完整 fx CLI，
-              网络栈委托给宿主的 <code className="font-mono text-ink-2">fetch</code>，
-              SDK 的每个切面都可以在文档中配置。
+              ACP 客户端可以在运行中的回合里发消息引导（steering）、提供会话系统提示与工作区，
+              并通过 ACP 连接直接托管自己的 MCP 服务器。
             </p>
           </div>
 
-          <div className="reveal min-w-0" style={{ ["--reveal-delay" as string]: "120ms" }}>
+          <div className="reveal min-w-0 space-y-4" style={{ ["--reveal-delay" as string]: "120ms" }}>
+            <div className="rounded-xl border border-line bg-surface p-5">
+              <div className="mb-3 flex items-center justify-between">
+                <span className="text-sm font-semibold">libfx · npm</span>
+                <a
+                  href="https://www.npmjs.com/package/libfx"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1 font-mono text-[11px] text-accent hover:underline"
+                >
+                  npmjs.com/package/libfx
+                  <ArrowRight className="h-3 w-3" />
+                </a>
+              </div>
+              <p className="mb-3 text-[12.5px] leading-relaxed text-ink-3">
+                SDK 已发布为 libfx，零运行时依赖，Node.js 里可用原生插件或 Wasm，浏览器里直接跑 Wasm。
+                宿主可以添加自己的工具、MCP 客户端与 skills。
+              </p>
+              <ul className="grid gap-2 sm:grid-cols-2">
+                {[
+                  ["Node.js", "https://fx.sh/docs/lib/node"],
+                  ["浏览器 Wasm", "https://fx.sh/docs/lib/webassembly"],
+                  ["Next.js", "https://fx.sh/docs/lib/examples"],
+                  ["Nuxt", "https://fx.sh/docs/lib/examples"],
+                ].map(([label, href]) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex items-center justify-between rounded-lg border border-line bg-bg-2 px-3 py-2 text-[12.5px] text-ink-2 transition-colors hover:border-accent/40 hover:text-ink"
+                    >
+                      {label}
+                      <ArrowRight className="h-3 w-3 text-ink-3" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <CodeBlock title="从源码构建">
               <span className="text-ink-3">{"# 需要 Zig 0.16.0+"}</span>
               {"\n"}
@@ -85,7 +122,7 @@ export default function Embed() {
               </div>
               <div>
                 <div className="text-lg font-semibold text-accent">Wasm</div>
-                <div className="mt-1 text-[11px] text-ink-3">JSPI 就绪</div>
+                <div className="mt-1 text-[11px] text-ink-3">libfx · 浏览器</div>
               </div>
             </div>
           </div>

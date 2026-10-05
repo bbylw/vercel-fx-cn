@@ -3,6 +3,8 @@ import Hero from "./components/Hero";
 import Features from "./components/Features";
 import QuickStart from "./components/QuickStart";
 import Capabilities from "./components/Capabilities";
+import Models from "./components/Models";
+import Context from "./components/Context";
 import Embed from "./components/Embed";
 import Permissions from "./components/Permissions";
 import CheatSheet from "./components/CheatSheet";
@@ -19,6 +21,8 @@ export default function App() {
         <Features />
         <QuickStart />
         <Capabilities />
+        <Models />
+        <Context />
         <Embed />
         <Permissions />
         <CheatSheet />

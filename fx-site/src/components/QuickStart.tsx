@@ -5,12 +5,15 @@ const STEPS = [
   {
     step: "01",
     title: "安装并登录",
-    desc: "安装脚本会将 fx 放入 ~/.local/bin。之后用 Vercel 账号登录，或改用 AI Gateway API 密钥（fx setup）。",
+    desc: "安装脚本会将 fx 放入 ~/.local/bin。然后选一种登录：Vercel AI Gateway、ChatGPT 订阅、Grok 订阅，或直接填 AI Gateway API 密钥。",
     code: (
       <>
         <span className="text-accent">curl</span> -fsSL https://fx.sh/setup.sh | bash
+        {"\n\n"}
+        <span className="text-accent">fx</span> login{" "}
+        <span className="text-ink-3">{"# vercel · codex · grok"}</span>
         {"\n"}
-        <span className="text-accent">fx</span> login
+        <span className="text-accent">fx</span> login codex
       </>
     ),
     title2: "bash",
@@ -32,11 +35,14 @@ const STEPS = [
   {
     step: "03",
     title: "一次性的非交互请求",
-    desc: "不需要会话？用 fx ask 发起单轮请求，适合脚本、CI 与其他程序的编排调用。",
+    desc: "不需要会话？用 fx ask 发起单轮请求，支持 --json、--model、--image 与 --auto，适合脚本与 CI。",
     code: (
       <>
         <span className="text-accent">fx</span> ask{" "}
         <span className="text-amber">"explain the changes in this repository"</span>
+        {"\n"}
+        <span className="text-accent">fx</span> ask --json --image shot.png{" "}
+        <span className="text-amber">"what's wrong here?"</span>
       </>
     ),
     title2: "bash",
@@ -57,7 +63,7 @@ export default function QuickStart() {
               <span className="text-ink-3">从零到第一个回合</span>
             </>
           }
-          desc="fx 默认以 auto 权限模式启动：敏感操作先经过自动审查，仍未解决的才弹给你确认。"
+          desc="fx 默认以 auto 权限模式启动：日常操作直接执行，其余动作先经模型审查，未解决的才弹给你确认。"
         />
 
         <div className="grid gap-5 lg:grid-cols-3">
@@ -84,7 +90,7 @@ export default function QuickStart() {
             <span className="font-mono text-xs text-accent">TIP</span>
             <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
               中断当前回合按 <Kbd>esc</Kbd> 或 <Kbd>ctrl+c</Kbd>；<Kbd>ctrl+o</Kbd> 打开回顾与完整转录；
-              <Kbd>ctrl+x</Kbd> 呼出子代理管理器。输入 <Kbd>/</Kbd> 即可浏览全部命令。
+              <Kbd>ctrl+p</Kbd> 在输入时呼出模型选择器。输入 <Kbd>/</Kbd> 即可浏览全部命令。
             </p>
           </div>
         </div>

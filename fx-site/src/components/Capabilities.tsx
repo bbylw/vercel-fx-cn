@@ -1,4 +1,4 @@
-import { Bot, Plug, Sparkles } from "lucide-react";
+import { Bot, Globe, Plug, Sparkles } from "lucide-react";
 import SectionHead from "./SectionHead";
 
 const CAPS = [
@@ -22,21 +22,45 @@ const CAPS = [
     points: [
       "stdio / Streamable HTTP / SSE 传输，OAuth PKCE + Keychain 凭据",
       "工具懒发现：先搜索再按需加载 schema，大目录不吃上下文",
-      "健康快照不打印命令、密钥与 URL，环境值永不外泄",
+      "/mcp add slack 一条命令完成配置、登录与连接",
     ],
-    code: '/mcp add local-tools npx -y \\\n  @modelcontextprotocol/server-everything',
+    code: "/mcp add local-tools npx -y \\\n  @modelcontextprotocol/server-everything",
   },
   {
     icon: Bot,
     tag: "subagents",
     title: "子代理",
-    desc: "由代理控制的子 fx 会话：同一工作区与运行时，独立的模型、推理力度、权限与转录。",
+    desc: "直接在对话里让 fx 委派：一次性任务或具名代理，同一工作区、独立模型与推理力度。",
     points: [
-      "一次性 / 常驻两种模式，常驻子代理可持续接收新指令",
-      "ctrl+x 管理器：创建、改名、换模型、审批、重挂父节点",
-      "父子消息持久化排队，无需复制完整转录到父上下文",
+      "用前沿模型规划与审阅，把实现交给更便宜的模型",
+      "子代理运行时可继续追问反馈，最终结果回到主对话",
+      "继承父会话的权限上限，不能再创建子代理",
     ],
-    code: '{ "create": { "name": "researcher",\n  "mode": "persistent", "effort": "high" } }',
+    code: "让一个子代理用 Kimi K3 实现这个方案，\n把改动和测试结果带回来审阅",
+  },
+  {
+    icon: Globe,
+    tag: "web search",
+    title: "Web 搜索",
+    desc: "经 AI Gateway 的网页搜索，默认 Exa、回退 Parallel；也可以直接读取已知 URL。",
+    points: [
+      "拿当前公开信息，不靠模型记忆里的过期事实",
+      "网关自动开启缓存，减少重复查询成本",
+      "搜索结果进入转录，可被后续压缩检索",
+    ],
+    code: "查一下这个错误码在 Bun 里的当前状态\n以及 issue 的最新进展",
+  },
+  {
+    icon: Plug,
+    tag: "slack",
+    title: "Slack 接入",
+    desc: "连上你自己的 Slack 账号，工具立刻在会话里可用；也能从 CLI 安装工作区机器人。",
+    points: [
+      "/mcp add slack 或 fx mcp add slack 一条命令搞定",
+      "凭据存在本机，OAuth 与 scope 受 fx.sh 桥接约束",
+      "fx slack install / status / refresh 管理机器人安装",
+    ],
+    code: "/mcp add slack\nfx slack status --json",
   },
 ];
 
@@ -61,7 +85,7 @@ export default function Capabilities() {
             <article
               key={c.tag}
               className="reveal card-hover group relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface p-7"
-              style={{ ["--reveal-delay" as string]: `${i * 100}ms` }}
+              style={{ ["--reveal-delay" as string]: `${(i % 3) * 100}ms` }}
             >
               <div className="mb-5 flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-bg-2 text-accent transition-transform duration-300 group-hover:-rotate-6">
@@ -84,7 +108,7 @@ export default function Capabilities() {
                 ))}
               </ul>
 
-              <pre className="mt-6 min-w-0 overflow-x-auto rounded-lg border border-line bg-bg-2 px-3.5 py-3 font-mono text-[11.5px] leading-relaxed text-accent/90">
+              <pre className="mt-6 min-w-0 overflow-x-auto whitespace-pre-wrap rounded-lg border border-line bg-bg-2 px-3.5 py-3 font-mono text-[11.5px] leading-relaxed text-accent/90">
                 {c.code}
               </pre>
             </article>

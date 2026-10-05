@@ -3,8 +3,8 @@ import { Check, Copy, TerminalSquare } from "lucide-react";
 import Terminal from "./Terminal";
 
 const STATS = [
-  { value: "7.8 MiB", label: "单二进制体积" },
-  { value: "10 µs", label: "冷启动到可输入" },
+  { value: "6.74 MiB", label: "单二进制体积" },
+  { value: "23×", label: "最快首屏启动" },
   { value: "Zig", label: "原生实现零依赖" },
   { value: "N 个", label: "模型与供应商无关" },
 ];
@@ -32,7 +32,7 @@ export default function Hero() {
         <div className="reveal">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-1.5 pr-4 text-xs text-ink-2">
             <span className="rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[11px] text-accent">
-              v0.4.2
+              v0.0.13
             </span>
             <span className="h-3 w-px bg-line-2" />
             <span>Vercel Labs · Apache-2.0</span>
@@ -50,6 +50,7 @@ export default function Hero() {
             fx 是用 Zig 编写的编码代理框架与命令行工具，为在更大系统中做研究与嵌入而生。
             从系统提示词、工具集到二进制体积全面追求极简——它的形态更像一只
             <span className="text-ink"> Unix shell</span>，而不是「终端里的 IDE」。
+            可登录 Vercel AI Gateway、ChatGPT 或 Grok 订阅，也可接你自己的 OpenAI 兼容端点。
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

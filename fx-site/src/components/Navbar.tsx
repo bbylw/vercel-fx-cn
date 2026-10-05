@@ -6,6 +6,8 @@ const LINKS = [
   { href: "#features", label: "特性" },
   { href: "#quickstart", label: "快速开始" },
   { href: "#capabilities", label: "扩展" },
+  { href: "#models", label: "模型" },
+  { href: "#context", label: "上下文" },
   { href: "#embed", label: "嵌入" },
   { href: "#security", label: "安全" },
   { href: "#cheatsheet", label: "速查" },
