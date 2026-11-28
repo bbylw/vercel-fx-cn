@@ -5,7 +5,7 @@ const STEPS = [
   {
     step: "01",
     title: "安装并登录",
-    desc: "安装脚本会将 fx 放入 ~/.local/bin。然后选一种登录：Vercel AI Gateway、ChatGPT 订阅、Grok 订阅，或直接填 AI Gateway API 密钥。",
+    desc: "安装脚本会把 fx 放入 ~/.local/bin。然后选一种登录：Vercel AI Gateway、ChatGPT 订阅、Grok 订阅，或直接填 AI Gateway API 密钥（v0.0.18 起 fx setup 已移除）。",
     code: (
       <>
         <span className="text-accent">curl</span> -fsSL https://fx.sh/setup.sh | bash
@@ -13,7 +13,10 @@ const STEPS = [
         <span className="text-accent">fx</span> login{" "}
         <span className="text-ink-3">{"# vercel · codex · grok"}</span>
         {"\n"}
-        <span className="text-accent">fx</span> login codex
+        <span className="text-accent">fx</span> login vercel --api-key
+        {"\n"}
+        <span className="text-accent">fx</span> doctor{" "}
+        <span className="text-ink-3">{"# 体检环境"}</span>
       </>
     ),
     title2: "bash",
@@ -21,13 +24,16 @@ const STEPS = [
   {
     step: "02",
     title: "在项目目录运行",
-    desc: "当前目录即成为主工作区。输入点名真实文件与命令的提示词，工具调用会随运行逐条出现在转录里。",
+    desc: "当前目录即成为主工作区。输入点名真实文件与命令的提示词，工具调用会随运行逐条出现在转录里；也可以在启动时直接带上第一句。",
     code: (
       <>
         <span className="text-accent">cd</span> your_project{"\n"}
         <span className="text-accent">fx</span>
         {"\n\n"}
-        <span className="text-ink-3">{"# 或运行 /help 浏览交互式命令"}</span>
+        <span className="text-ink-3">{"# 或直接带提示词启动"}</span>
+        {"\n"}
+        <span className="text-accent">fx</span>{" "}
+        <span className="text-amber">"summarize the failing tests"</span>
       </>
     ),
     title2: "bash",
@@ -35,7 +41,7 @@ const STEPS = [
   {
     step: "03",
     title: "一次性的非交互请求",
-    desc: "不需要会话？用 fx ask 发起单轮请求，支持 --json、--model、--image 与 --auto，适合脚本与 CI。",
+    desc: "不需要会话？用 fx ask 发起单轮请求，支持 --json、--model、--image、--resume 与 --config，适合脚本与 CI；失败时以非零状态退出。",
     code: (
       <>
         <span className="text-accent">fx</span> ask{" "}
@@ -90,7 +96,7 @@ export default function QuickStart() {
             <span className="font-mono text-xs text-accent">TIP</span>
             <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
               中断当前回合按 <Kbd>esc</Kbd> 或 <Kbd>ctrl+c</Kbd>；<Kbd>ctrl+o</Kbd> 打开回顾与完整转录；
-              <Kbd>ctrl+p</Kbd> 在输入时呼出模型选择器。输入 <Kbd>/</Kbd> 即可浏览全部命令。
+              <Kbd>↓</Kbd> 或 <Kbd>ctrl+x</Kbd> 打开代理列表，<Kbd>ctrl+t</Kbd> 切换推理力度。输入 <Kbd>/</Kbd> 即可浏览全部命令。
             </p>
           </div>
         </div>

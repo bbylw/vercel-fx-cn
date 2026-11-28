@@ -77,8 +77,8 @@ export default function Embed() {
                 </a>
               </div>
               <p className="mb-3 text-[12.5px] leading-relaxed text-ink-3">
-                SDK 已发布为 libfx，零运行时依赖，Node.js 里可用原生插件或 Wasm，浏览器里直接跑 Wasm。
-                宿主可以添加自己的工具、MCP 客户端与 skills。
+                SDK 已发布为 libfx，Node.js 里可用原生插件或 Wasm，浏览器里直接跑 Wasm。
+                自 v0.0.14 起 libfx 开箱即持久化，本地 / Vercel / 自建同一套 API；宿主可以添加自己的工具、MCP 客户端与 skills。
               </p>
               <ul className="grid gap-2 sm:grid-cols-2">
                 {[
@@ -102,12 +102,12 @@ export default function Embed() {
               </ul>
             </div>
             <CodeBlock title="从源码构建">
-              <span className="text-ink-3">{"# 需要 Zig 0.16.0+"}</span>
+              <span className="text-ink-3">{"# 需要 Zig 0.17.1"}</span>
               {"\n"}
               <span className="text-accent">git</span> clone https://github.com/vercel-labs/fx.git
               {"\n"}
               <span className="text-accent">cd</span> fx{"\n"}
-              <span className="text-accent">zig</span> build -Doptimize=ReleaseSafe
+              <span className="text-accent">zig</span> build
               {"\n"}
               ./zig-out/bin/fx <span className="text-amber">--version</span>
             </CodeBlock>

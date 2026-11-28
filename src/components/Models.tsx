@@ -6,7 +6,7 @@ const SIGN_IN = [
   { cmd: "fx login", label: "Vercel AI Gateway", desc: "走 Vercel 账号，默认团队可用 fx teams 切换。" },
   { cmd: "fx login codex", label: "ChatGPT 订阅", desc: "OpenAI Codex OAuth，直接用你的订阅额度。" },
   { cmd: "fx login grok", label: "Grok 订阅", desc: "xAI OAuth，模型列表取自订阅实时目录。" },
-  { cmd: "fx setup", label: "AI Gateway API 密钥", desc: "无账号时直接填密钥走网关计费。" },
+  { cmd: "fx login vercel --api-key", label: "AI Gateway API 密钥", desc: "无账号时直接填密钥走网关计费；v0.0.18 起 fx setup 已移除。" },
 ];
 
 export default function Models() {
@@ -28,7 +28,7 @@ export default function Models() {
         <div className="reveal overflow-hidden rounded-xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
             <span className="text-sm font-semibold">四种登录方式</span>
-            <span className="font-mono text-[11px] text-ink-3">fx login · fx setup</span>
+            <span className="font-mono text-[11px] text-ink-3">fx login</span>
           </div>
           <div className="grid gap-px bg-line/60 sm:grid-cols-2">
             {SIGN_IN.map((s) => (
@@ -146,19 +146,23 @@ export default function Models() {
             <div className="rounded-xl border border-line bg-surface p-6">
               <div className="mb-3 flex items-center gap-2.5">
                 <Cloud className="h-4 w-4 text-accent" strokeWidth={1.75} />
-                <h3 className="text-[15px] font-semibold">推理力度与 Fast</h3>
+                <h3 className="text-[15px] font-semibold">Token Pass 与推理力度</h3>
+                <span className="rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[10.5px] text-accent">
+                  v0.0.17
+                </span>
               </div>
               <p className="text-[13px] leading-relaxed text-ink-3">
-                每个模型可选的 reasoning effort 不一样，Fast 模式也只有部分模型支持。
-                fx 会按实际可用能力展示选择器。
+                Vercel Token Pass 的模型排在选择器最前面；会话的标题、图片与 auto 模式审查也走 Token Pass 模型。
+                每个模型可选的 reasoning effort 不一样，Fast 模式也只有部分模型支持，fx 会按实际可用能力展示选择器。
               </p>
               <div className="mt-3 rounded-lg border border-line bg-bg-2 px-3.5 py-3 font-mono text-[11.5px] leading-relaxed">
+                <span className="text-accent">fx</span> credits{"\n"}
                 <span className="text-accent">fx</span> --model openai/gpt-6-astra --effort high --fast{"\n"}
                 <span className="text-accent">fx</span> ask --model openai/gpt-6-astra --effort high{"\n"}
-                <span className="text-ink-3">{"# 会话内：/model · /fast · /effort"}</span>
+                <span className="text-ink-3">{"# 会话内：/credits · /model · /fast · /effort"}</span>
               </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
-                默认模型是 Grok 4.7；Fast 模式仍是显式选择，不会自动开启。
+                默认模型是 Grok 4.7；Fast 模式仍是显式选择，不会自动开启。按 Ctrl+T 可以在会话里循环切换推理力度。
               </p>
             </div>
 

@@ -3,10 +3,10 @@ import { Check, Copy, TerminalSquare } from "lucide-react";
 import Terminal from "./Terminal";
 
 const STATS = [
-  { value: "6.74 MiB", label: "单二进制体积" },
-  { value: "23×", label: "最快首屏启动" },
-  { value: "Zig", label: "原生实现零依赖" },
-  { value: "N 个", label: "模型与供应商无关" },
+  { value: "2 ms", label: "基准命令上限（CI 强制）" },
+  { value: "48%", label: "内置工具定义更小" },
+  { value: "82%", label: "后续输入命中提示缓存" },
+  { value: "Zig", label: "单二进制零依赖" },
 ];
 
 export default function Hero() {
@@ -32,7 +32,7 @@ export default function Hero() {
         <div className="reveal">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-1.5 pr-4 text-xs text-ink-2">
             <span className="rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[11px] text-accent">
-              v0.0.13
+              v0.0.18
             </span>
             <span className="h-3 w-px bg-line-2" />
             <span>Vercel Labs · Apache-2.0</span>
@@ -47,10 +47,10 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-2 sm:text-base">
-            fx 是用 Zig 编写的编码代理框架与命令行工具，为在更大系统中做研究与嵌入而生。
-            从系统提示词、工具集到二进制体积全面追求极简——它的形态更像一只
-            <span className="text-ink"> Unix shell</span>，而不是「终端里的 IDE」。
-            可登录 Vercel AI Gateway、ChatGPT 或 Grok 订阅，也可接你自己的 OpenAI 兼容端点。
+            fx 是用 Zig 编写的极简原生编码代理：一个二进制，没有运行时。它的输出形态更像一只
+            <span className="text-ink"> Unix shell</span>，而不是「终端里的 IDE」——
+            对话留在 scrollback 里，可滚动、可搜索、可复制。
+            可登录 Vercel AI Gateway、ChatGPT / Grok 订阅或 Token Pass，也可接你自己的 OpenAI 兼容端点。
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

@@ -103,6 +103,8 @@ export default function Context() {
               <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
                 自动压缩紧跟在对话之后发出，好让供应商复用缓存；会话内用{" "}
                 <code className="font-mono text-ink-2">/compact</code> 立即压缩。
+                v0.0.18 起，如果模型供应商自己能压缩对话，就由供应商来写压缩，fx 把最新 4 轮保持原样；
+                长对话的内存占用也比之前少 70%。
               </p>
             </article>
 

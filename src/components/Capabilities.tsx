@@ -8,9 +8,9 @@ const CAPS = [
     title: "Skills 技能",
     desc: "一个目录加一份 SKILL.md。启动时只发现元数据，指令在你或代理调用它时才进入上下文。",
     points: [
-      "YAML frontmatter + Markdown 指令，多代理目录约定兼容",
+      "从 .fx/skills、~/.fx/skills 与 .claude/skills、.agents/skills 读取",
+      "模型只看到名称与描述，需要时才读完整指令，不占上下文",
       "/skills 交互式目录浏览，$ 直接搜索并插入提示词",
-      "受管安装统一落在 ~/.fx/skills，从不写进别人的目录",
     ],
     code: "/skills install vercel-labs/agent-skills \\\n  --skill find-skills",
   },
@@ -20,9 +20,9 @@ const CAPS = [
     title: "MCP 客户端",
     desc: "配置只读自 ~/.fx/mcp.json，仓库级配置永不加载——克隆一个仓库无法给你的环境加服务器。",
     points: [
-      "stdio / Streamable HTTP / SSE 传输，OAuth PKCE + Keychain 凭据",
       "工具懒发现：先搜索再按需加载 schema，大目录不吃上下文",
-      "/mcp add slack 一条命令完成配置、登录与连接",
+      "同配置的会话共享 stdio 服务器，空闲 10 分钟自动停掉",
+      "/mcp add slack 一条命令搞定；fx mcp call TOOL 从 shell 直接调工具",
     ],
     code: "/mcp add local-tools npx -y \\\n  @modelcontextprotocol/server-everything",
   },
@@ -30,13 +30,13 @@ const CAPS = [
     icon: Bot,
     tag: "subagents",
     title: "子代理",
-    desc: "直接在对话里让 fx 委派：一次性任务或具名代理，同一工作区、独立模型与推理力度。",
+    desc: "从 v0.0.17 起，子代理与你并排工作：主代理委派后结束自己的回合，等子代理汇报时再开下一回合。",
     points: [
-      "用前沿模型规划与审阅，把实现交给更便宜的模型",
-      "子代理运行时可继续追问反馈，最终结果回到主对话",
-      "继承父会话的权限上限，不能再创建子代理",
+      "↓ 或 Ctrl+X 打开代理列表，可切换、对话、回答它的提问",
+      "每个子代理有自己的模型、力度、Fast 与权限模式，最多嵌套两层",
+      "~/.fx/agents 里的代理配置可定义工具、MCP、模型与提示词",
     ],
-    code: "让一个子代理用 Kimi K3 实现这个方案，\n把改动和测试结果带回来审阅",
+    code: "fx --profile reviewer\nfx sessions --live",
   },
   {
     icon: Globe,
@@ -116,7 +116,8 @@ export default function Capabilities() {
         </div>
 
         <p className="reveal mt-8 text-center text-[13px] text-ink-3">
-          项目级指令文件可在其作用域内互相链接；受管理的 skills、SKILL.md、资源与转义链接保持 no-follow。
+          v0.0.17 用统一的 <code className="font-mono text-ink-2">toolbox</code> 工具取代了 skill、capability_search 与 mcp_select_tool，
+          于是每次请求发送的工具集都一致，提示缓存命中率从 61.3% 升到 82.0%。
           <span className="mx-1.5 font-mono text-ink-3/60">·</span>
           <code className="font-mono text-ink-2">fx status</code> 与{" "}
           <code className="font-mono text-ink-2">fx doctor</code> 会在不启动服务器的情况下报告无效的受信任 MCP 配置。

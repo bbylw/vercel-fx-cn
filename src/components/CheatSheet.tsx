@@ -4,10 +4,13 @@ const COMMANDS = [
   { cmd: "/", desc: "打开可用命令列表" },
   { cmd: "@", desc: "查找文件（@~ @. @.. 快速定位目录）" },
   { cmd: "$", desc: "查找技能" },
-  { cmd: "/model", desc: "选择模型与推理力度" },
-  { cmd: "/provider · /login", desc: "选择供应商与登录方式" },
+  { cmd: "/model · /effort · /fast", desc: "选择模型、推理力度与 Fast 模式" },
+  { cmd: "/provider · /login · /logout", desc: "选择供应商与登录方式" },
+  { cmd: "/agents", desc: "打开代理列表（也可用 ↓ 或 Ctrl+X）" },
+  { cmd: "/fork", desc: "在某条提示词之前分叉当前会话" },
+  { cmd: "/launch · /close", desc: "在同一窗口再开一个 fx 实例 / 关掉它" },
   { cmd: "/ultrafast", desc: "开关 / 查看 Ultrafast 极速层状态" },
-  { cmd: "/permissions · /allowlist", desc: "切换权限模式 / 管理持久规则" },
+  { cmd: "/permissions · /allowlist", desc: "切换权限模式 / 管理持久规则（global · workspace）" },
   { cmd: "/compact", desc: "立即压缩较早的上下文" },
   { cmd: "/new · /clear · /reset", desc: "新会话（/reset 还会停掉后台进程）" },
   { cmd: "/resume", desc: "打开已保存会话选择器" },
@@ -17,7 +20,8 @@ const COMMANDS = [
   { cmd: "/undo", desc: "撤销最近一次被跟踪的文件操作" },
   { cmd: "/usage · /credits", desc: "查看本地用量与网关余额" },
   { cmd: "/status · /stats", desc: "运行状态 / 本次会话 token 与轮次" },
-  { cmd: "/feedback · /trace", desc: "反馈表单 / 私有诊断文件" },
+  { cmd: "/settings · /sound · /statusline", desc: "设置菜单 / 提示音 / 状态行" },
+  { cmd: "/feedback · /trace", desc: "反馈表单 / 私有诊断 trace" },
   { cmd: "fx ask --json", desc: "非交互单轮请求，输出机器可读" },
   { cmd: "fx -c · fx -r", desc: "继续工作区记住的会话 / 选择会话" },
 ];
@@ -25,6 +29,8 @@ const COMMANDS = [
 const SHORTCUTS = [
   { keys: "shift+enter", desc: "插入换行（alt+enter 亦可）" },
   { keys: "↑ / ↓", desc: "在草稿边缘翻阅提示词历史" },
+  { keys: "↓ / ctrl+x", desc: "打开代理列表：查看、搜索、切换与关闭代理" },
+  { keys: "ctrl+t", desc: "循环切换推理力度" },
   { keys: "esc", desc: "中断当前回合（1 秒内再按才退出）" },
   { keys: "ctrl+c", desc: "先清空草稿；草稿空时中断，再按退出" },
   { keys: "ctrl+o", desc: "打开回顾与完整转录，左右切换" },
@@ -91,8 +97,8 @@ export default function CheatSheet() {
             </table>
             <div className="border-t border-line px-5 py-4">
               <p className="text-[12.5px] leading-relaxed text-ink-3">
-                诊断文件包含日志、会话上下文、运行时状态、权限设置与近期活动；
-                macOS 上会复制到剪贴板，其他平台保存并打印路径。分享前请先脱敏。
+                <span className="font-mono text-ink-2">/trace</span> 生成私有诊断 trace（JSON Lines），
+                可在 <span className="font-mono text-ink-2">fx.sh/share</span> 分享链接；其中会屏蔽拆行或折行切开的密钥。
                 安全问题请走 <span className="font-mono text-ink-2">fx.sh/contact</span>，不要开公开 issue。
               </p>
             </div>

@@ -20,7 +20,7 @@ const MODES = [
     icon: Unlock,
     name: "full-access",
     label: "完全放开",
-    desc: "禁用 fx 的权限检查（旧的 yolo 仍可用）。仅在你愿意失去整个容器时使用。",
+    desc: "禁用 fx 的权限检查，用 --full-access 或 FX_PERMISSION_MODE=full-access 开启。仅在你愿意失去整个容器时使用。",
   },
 ];
 
@@ -87,7 +87,8 @@ export default function Permissions() {
                 <span className="font-mono text-ink-2">n</span> 拒绝。授权范围精确等于提示里展示的内容——
                 <span className="font-mono text-ink-2">/permissions remember</span> 可存储确认过的精确规则，
                 <span className="font-mono text-ink-2">/permissions revoke</span> 按 ID 撤销，
-                <span className="font-mono text-ink-2">/allowlist</span> 管理持久规则。
+                <span className="font-mono text-ink-2">/allowlist global|workspace</span> 管理持久规则
+                （v0.0.18 起旧的 user / local 写法已移除）。
               </p>
             </div>
           </div>

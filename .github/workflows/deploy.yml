@@ -27,11 +27,9 @@ jobs:
           bun-version: 1.3.14
 
       - name: Install dependencies
-        working-directory: fx-site
         run: bun install --frozen-lockfile
 
       - name: Build
-        working-directory: fx-site
         run: bun run build
 
       - name: Setup Pages
@@ -40,7 +38,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: fx-site/dist
+          path: dist
           include-hidden-files: true
 
       - name: Deploy to GitHub Pages

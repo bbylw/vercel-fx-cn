@@ -7,6 +7,7 @@ const DOC_LINKS = [
   { label: "模型与自定义连接", href: "https://fx.sh/docs/configure-fx/custom-model-connections" },
   { label: "权限与沙箱", href: "https://fx.sh/docs/configure-fx/permissions" },
   { label: "Skills / MCP / 子代理", href: "https://fx.sh/docs/capabilities/skills" },
+  { label: "子代理并排工作", href: "https://fx.sh/docs/capabilities/subagents" },
   { label: "上下文压缩", href: "https://fx.sh/docs/using-fx/context-compaction" },
   { label: "libfx 嵌入", href: "https://fx.sh/docs/lib" },
 ];
@@ -35,7 +36,7 @@ export default function Footer() {
             装进你想要的任何地方
           </h2>
           <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-ink-2">
-            开源、模型无关、6.74 MiB。一条命令开始，或从源码构建属于你的 fx。
+            开源、模型无关、单二进制零运行时。一条命令开始，或从源码构建属于你的 fx。
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
@@ -64,14 +65,14 @@ export default function Footer() {
               <span className="text-[15px] font-semibold">fx</span>
             </a>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-ink-3">
-              极简、开源、可嵌入的原生编码代理框架。
+              极简、开源、可嵌入的原生编码代理。
               用 Zig 编写，Apache-2.0 许可，模型无关——本地推理与云端推理皆宜。
             </p>
             <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-ink-3">
               本页为非官方中文介绍，内容基于 fx.sh 文档与上游 README 整理；可能略滞后于最新版本。
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {["Apache-2.0", "Zig 0.16+", "libfx on npm", "实验性 · 风险自负"].map((t) => (
+              {["Apache-2.0", "Zig 0.17+", "libfx on npm", "实验性 · 风险自负"].map((t) => (
                 <span
                   key={t}
                   className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] text-ink-3"
@@ -120,7 +121,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-[12px] text-ink-3 sm:flex-row">
-          <span>非官方中文介绍页 · 内容对应上游 v0.0.13 · Vercel Labs 出品</span>
+          <span>非官方中文介绍页 · 内容对应上游 v0.0.18 · Vercel Labs 出品</span>
           <span className="font-mono">界面音效来自 cuelume</span>
         </div>
       </div>
