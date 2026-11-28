@@ -38,7 +38,7 @@ export default function Navbar() {
           <span className="text-[15px] font-semibold tracking-tight">
             fx
             <span className="ml-2 hidden text-xs font-normal text-ink-3 sm:inline">
-              原生编码代理
+              原生 coding agent
             </span>
           </span>
         </a>

@@ -43,11 +43,11 @@ export default function Hero() {
           <h1 className="text-[38px] font-black leading-[1.12] tracking-tight sm:text-[52px] lg:text-[58px]">
             极简到骨子里的
             <br />
-            <span className="text-gradient-accent">原生编码代理</span>
+            <span className="text-gradient-accent">原生 coding agent</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-2 sm:text-base">
-            fx 是用 Zig 编写的极简原生编码代理：一个二进制，没有运行时。它的输出形态更像一只
+            fx 是用 Zig 编写的极简原生 coding agent：一个二进制，没有运行时。它的输出形态更像一只
             <span className="text-ink"> Unix shell</span>，而不是「终端里的 IDE」——
             对话留在 scrollback 里，可滚动、可搜索、可复制。
             可登录 Vercel AI Gateway、ChatGPT / Grok 订阅或 Token Pass，也可接你自己的 OpenAI 兼容端点。

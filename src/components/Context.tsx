@@ -37,7 +37,7 @@ export default function Context() {
                 <li className="flex gap-2.5">
                   <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-accent/70" />
                   <span>
-                    让代理 <code className="font-mono text-ink-2">read_file</code> 读取 PNG、JPEG、GIF、WebP。
+                    让 agent <code className="font-mono text-ink-2">read_file</code> 读取 PNG、JPEG、GIF、WebP。
                     发不出去时它会用系统里已有的图片工具（macOS 的 sips、Linux 的 ffmpeg）另存一份
                     <span className="text-ink-2">新</span>文件，不动原件。
                   </span>
@@ -80,12 +80,12 @@ export default function Context() {
                 <h3 className="text-[15px] font-semibold">上下文压缩</h3>
               </div>
               <p className="mb-3 text-[13px] leading-relaxed text-ink-3">
-                请求达到模型可用输入的 80% 时自动开始压缩。最新几轮原样保留，你的消息与代理最终回复逐字保存；
+                请求达到模型可用输入的 80% 时自动开始压缩。最新几轮原样保留，你的消息与 agent 最终回复逐字保存；
                 工具调用会写成 shell zig build test (failed, exit 1, 3120 bytes) 这样的记录。
                 更早的轮次带 M3 这样的 ID 整体保存，工具结果带 T12，更早的压缩带 L2。
               </p>
               <p className="mb-3 text-[13px] leading-relaxed text-ink-3">
-                代理可以按文本搜索这些记录，或用 read_tool_result 按 ID 打开。
+                agent 可以按文本搜索这些记录，或用 read_tool_result 按 ID 打开。
                 条目不会被重写：后来的条目可以说自己替代了早先的条目，状态条目可以关掉它回答的开放条目。
               </p>
               <CodeBlock title="compaction">

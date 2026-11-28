@@ -96,7 +96,7 @@ export default function QuickStart() {
             <span className="font-mono text-xs text-accent">TIP</span>
             <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
               中断当前回合按 <Kbd>esc</Kbd> 或 <Kbd>ctrl+c</Kbd>；<Kbd>ctrl+o</Kbd> 打开回顾与完整转录；
-              <Kbd>↓</Kbd> 或 <Kbd>ctrl+x</Kbd> 打开代理列表，<Kbd>ctrl+t</Kbd> 切换推理力度。输入 <Kbd>/</Kbd> 即可浏览全部命令。
+              <Kbd>↓</Kbd> 或 <Kbd>ctrl+x</Kbd> 打开 agent 列表，<Kbd>ctrl+t</Kbd> 切换推理力度。输入 <Kbd>/</Kbd> 即可浏览全部命令。
             </p>
           </div>
         </div>

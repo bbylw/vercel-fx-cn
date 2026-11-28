@@ -6,7 +6,7 @@ const CAPS = [
     icon: Sparkles,
     tag: "skills",
     title: "Skills 技能",
-    desc: "一个目录加一份 SKILL.md。启动时只发现元数据，指令在你或代理调用它时才进入上下文。",
+    desc: "一个目录加一份 SKILL.md。启动时只发现元数据，指令在你或 agent 调用它时才进入上下文。",
     points: [
       "从 .fx/skills、~/.fx/skills 与 .claude/skills、.agents/skills 读取",
       "模型只看到名称与描述，需要时才读完整指令，不占上下文",
@@ -29,12 +29,12 @@ const CAPS = [
   {
     icon: Bot,
     tag: "subagents",
-    title: "子代理",
-    desc: "从 v0.0.17 起，子代理与你并排工作：主代理委派后结束自己的回合，等子代理汇报时再开下一回合。",
+    title: "subagent",
+    desc: "从 v0.0.17 起，subagent 与你并排工作：主 agent 委派后结束自己的回合，等 subagent 汇报时再开下一回合。",
     points: [
-      "↓ 或 Ctrl+X 打开代理列表，可切换、对话、回答它的提问",
-      "每个子代理有自己的模型、力度、Fast 与权限模式，最多嵌套两层",
-      "~/.fx/agents 里的代理配置可定义工具、MCP、模型与提示词",
+      "↓ 或 Ctrl+X 打开 agent 列表，可切换、对话、回答它的提问",
+      "每个 subagent 有自己的模型、力度、Fast 与权限模式，最多嵌套两层",
+      "~/.fx/agents 里的 agent 配置可定义工具、MCP、模型与提示词",
     ],
     code: "fx --profile reviewer\nfx sessions --live",
   },
@@ -77,7 +77,7 @@ export default function Capabilities() {
               <span className="text-ink-3">一切皆可插拔</span>
             </>
           }
-          desc="像 Unix 管道一样组合：用 skills 沉淀可复用指令，用 MCP 连接外部工具，把独立工作委派给子代理。"
+          desc="像 Unix 管道一样组合：用 skills 沉淀可复用指令，用 MCP 连接外部工具，把独立工作委派给 subagent。"
         />
 
         <div className="grid gap-5 lg:grid-cols-3">

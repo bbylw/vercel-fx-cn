@@ -6,8 +6,8 @@ const DOC_LINKS = [
   { label: "安装与登录", href: "https://fx.sh/docs/getting-started/installation" },
   { label: "模型与自定义连接", href: "https://fx.sh/docs/configure-fx/custom-model-connections" },
   { label: "权限与沙箱", href: "https://fx.sh/docs/configure-fx/permissions" },
-  { label: "Skills / MCP / 子代理", href: "https://fx.sh/docs/capabilities/skills" },
-  { label: "子代理并排工作", href: "https://fx.sh/docs/capabilities/subagents" },
+  { label: "Skills / MCP / subagent", href: "https://fx.sh/docs/capabilities/skills" },
+  { label: "subagent 并排工作", href: "https://fx.sh/docs/capabilities/subagents" },
   { label: "上下文压缩", href: "https://fx.sh/docs/using-fx/context-compaction" },
   { label: "libfx 嵌入", href: "https://fx.sh/docs/lib" },
 ];
@@ -16,7 +16,7 @@ const RES_LINKS = [
   { label: "GitHub 仓库", href: "https://github.com/vercel-labs/fx" },
   { label: "更新日志", href: "https://fx.sh/changelog" },
   { label: "libfx（npm）", href: "https://www.npmjs.com/package/libfx" },
-  { label: "文档给代理读（llms.txt）", href: "https://fx.sh/llms.txt" },
+  { label: "文档给 agent 读（llms.txt）", href: "https://fx.sh/llms.txt" },
   { label: "反馈与安全披露", href: "https://fx.sh/contact" },
 ];
 
@@ -31,7 +31,7 @@ export default function Footer() {
             <span className="text-accent">$</span> fx
           </p>
           <h2 className="mx-auto max-w-2xl text-[32px] font-black leading-tight tracking-tight sm:text-[44px]">
-            把编码代理，
+            把 coding agent，
             <br />
             装进你想要的任何地方
           </h2>
@@ -65,7 +65,7 @@ export default function Footer() {
               <span className="text-[15px] font-semibold">fx</span>
             </a>
             <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-ink-3">
-              极简、开源、可嵌入的原生编码代理。
+              极简、开源、可嵌入的原生 coding agent。
               用 Zig 编写，Apache-2.0 许可，模型无关——本地推理与云端推理皆宜。
             </p>
             <p className="mt-3 max-w-sm text-[12.5px] leading-relaxed text-ink-3">

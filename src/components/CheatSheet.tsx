@@ -6,7 +6,7 @@ const COMMANDS = [
   { cmd: "$", desc: "查找技能" },
   { cmd: "/model · /effort · /fast", desc: "选择模型、推理力度与 Fast 模式" },
   { cmd: "/provider · /login · /logout", desc: "选择供应商与登录方式" },
-  { cmd: "/agents", desc: "打开代理列表（也可用 ↓ 或 Ctrl+X）" },
+  { cmd: "/agents", desc: "打开 agent 列表（也可用 ↓ 或 Ctrl+X）" },
   { cmd: "/fork", desc: "在某条提示词之前分叉当前会话" },
   { cmd: "/launch · /close", desc: "在同一窗口再开一个 fx 实例 / 关掉它" },
   { cmd: "/ultrafast", desc: "开关 / 查看 Ultrafast 极速层状态" },
@@ -29,7 +29,7 @@ const COMMANDS = [
 const SHORTCUTS = [
   { keys: "shift+enter", desc: "插入换行（alt+enter 亦可）" },
   { keys: "↑ / ↓", desc: "在草稿边缘翻阅提示词历史" },
-  { keys: "↓ / ctrl+x", desc: "打开代理列表：查看、搜索、切换与关闭代理" },
+  { keys: "↓ / ctrl+x", desc: "打开 agent 列表：查看、搜索、切换与关闭 agent" },
   { keys: "ctrl+t", desc: "循环切换推理力度" },
   { keys: "esc", desc: "中断当前回合（1 秒内再按才退出）" },
   { keys: "ctrl+c", desc: "先清空草稿；草稿空时中断，再按退出" },

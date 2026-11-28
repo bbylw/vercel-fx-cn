@@ -14,7 +14,7 @@ const FEATURES = [
   {
     icon: Package,
     title: "单二进制，装完即用",
-    desc: "没有运行时需要安装，笔记本、CI 与代理沙箱里表现一致；安装器只把它放进 ~/.local/bin。",
+    desc: "没有运行时需要安装，笔记本、CI 与 agent 沙箱里表现一致；安装器只把它放进 ~/.local/bin。",
   },
   {
     icon: Gauge,
@@ -23,8 +23,8 @@ const FEATURES = [
   },
   {
     icon: Boxes,
-    title: "子代理并排工作",
-    desc: "用 ↓ 或 Ctrl+X 打开代理列表：切换、对话、回答提问。每个子代理有自己的模型、力度与权限，最多嵌套两层。",
+    title: "subagent 并排工作",
+    desc: "用 ↓ 或 Ctrl+X 打开 agent 列表：切换、对话、回答提问。每个 subagent 有自己的模型、力度与权限，最多嵌套两层。",
   },
   {
     icon: SquareTerminal,

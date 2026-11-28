@@ -11,23 +11,23 @@
  ⣿⣿⣿⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ```
 
-fx 是一个用 Zig 编写的极简原生编码代理（coding agent）CLI，但开箱即用。它只有一个原生二进制，没有运行时需要安装，因此在你的笔记本、CI 与代理沙箱里表现一致。
+fx 是一个用 Zig 编写的极简原生 coding agent CLI，但开箱即用。它只有一个原生二进制，没有运行时需要安装，因此在你的笔记本、CI 与 agent 沙箱里表现一致。
 
 它的输出形态更接近 Unix shell 而不是 IDE：对话打印进终端的 scrollback，而不是占满整个屏幕。
 
-fx 生来就被设计成可嵌入、可扩展：脚本用 `fx ask` 调用它，编辑器通过 Agent Client Protocol（ACP）连接，JavaScript 应用则通过 [libfx](https://www.npmjs.com/package/libfx) 运行同一个代理核心并挂上自己的工具。skills、MCP 服务器与项目的 `AGENTS.md` 会为它补充知识与能力。
+fx 生来就被设计成可嵌入、可扩展：脚本用 `fx ask` 调用它，编辑器通过 Agent Client Protocol（ACP）连接，JavaScript 应用则通过 [libfx](https://www.npmjs.com/package/libfx) 运行同一个 agent 核心并挂上自己的工具。skills、MCP 服务器与项目的 `AGENTS.md` 会为它补充知识与能力。
 
 它是开源的（Apache-2.0）、模型无关（model-agnostic）的，状态为实验性。上游 CI 会拦住任何一条基准命令（如 `fx help`、`fx status --json`）在 Linux 上超过 2 ms 的提交，Apple silicon 的稳定版还要满足固定的体积上限。
 
 ## 主要特性
 
 - **小而快**：单二进制、无运行时依赖，基准命令 2 ms 的预算由上游 CI 强制执行。
-- **内置工具**：查找、读取、编辑文件，运行 shell 命令，搜索网页与读取 URL，把工作委派给子代理；开发服务器或文件监听可以边跑边用。
+- **内置工具**：查找、读取、编辑文件，运行 shell 命令，搜索网页与读取 URL，把工作委派给 subagent；开发服务器或文件监听可以边跑边用。
 - **模型自由**：登录 Vercel AI Gateway，用 ChatGPT / Grok 订阅或 Vercel Token Pass，或接任意 OpenAI 兼容的 Chat Completions 端点（Ollama、OpenRouter……）。
 - **内联输出**：对话像普通命令的输出一样留在 scrollback 里，可滚动、可搜索、可复制，tmux 的复制模式照常可用。
 - **你自己的 shell**：命令跑在你的登录 shell 里，别名、函数与 `PATH` 都如常生效；启动文件只执行一次并复用结果。
 - **权限**：默认 `auto` 模式下日常操作直接执行，其余动作先交模型审查；也可以切到 `ask` 逐条确认，或用 `full-access` 关掉检查。
-- **会话**：会话保存在 `~/.fx/sessions/`，`fx -c` 接着上次继续；上下文满了会压缩较早回合，但原文留在磁盘上供代理回查。
+- **会话**：会话保存在 `~/.fx/sessions/`，`fx -c` 接着上次继续；上下文满了会压缩较早回合，但原文留在磁盘上供 agent 回查。
 
 ## 安装
 
@@ -130,7 +130,7 @@ fx acp --ultrafast
 
 在 shell 中用 `/ultrafast on`、`/ultrafast off` 或 `/ultrafast status`。设置菜单里有 Ultra mode 一行。`FX_ULTRAFAST=1` 与 `--ultrafast` 只对当前进程生效，不会被持久化；`FX_ULTRAFAST=0`、`--no-ultrafast` 与 `/ultrafast off` 显式关闭它。恢复的会话会保留自己保存的请求，除非有更高优先级的显式关闭。
 
-Ultrafast 仅通过 Vercel AI Gateway 的 OpenAI 服务层提供，网关元数据目前标记 Astra 符合条件。fx 不会自动选择 Ultra，切换模型会清掉已有的 Ultra 请求。子代理继承父回合的请求，显式的父级关闭与能力检查会覆盖子级偏好。标题、审阅、压缩等后台调用不使用极速层。
+Ultrafast 仅通过 Vercel AI Gateway 的 OpenAI 服务层提供，网关元数据目前标记 Astra 符合条件。fx 不会自动选择 Ultra，切换模型会清掉已有的 Ultra 请求。subagent 继承父回合的请求，显式的父级关闭与能力检查会覆盖子级偏好。标题、审阅、压缩等后台调用不使用极速层。
 
 ## Gateway 供应商路由
 
@@ -162,13 +162,13 @@ fx 内置 `fx-dark` 与 `fx-light`，并跟随终端的明暗模式。用 `FX_TH
 
 当会话装满模型上下文时，fx 会压缩它，让工作继续。最新几轮保持不变。每个被压缩的回合都逐字保留你的消息与助手最终回复；会话自身的模型会补一段简短说明，写清助手在中间做了什么，并为每次工具调用写一行：调用是什么由调用本身得出，例如 `shell zig build test (failed, exit 1, 3120 bytes)`，模型再补上为什么用它、看到了什么。模型还会把规则逐字引用、并为事实、决策、状态与开放问题保留编号条目，外加用过的 skills 与 MCP 工具列表。条目从不被重写：后来的条目可以说自己替代了早先的条目，状态条目可以关掉它回答或完成的开放条目。
 
-下次压缩时，再上一次会带 `L2` 这样的 ID 整体保存，代理看到的是模型为所有更早压缩写的简短摘要，以及仍然生效的规则、状态与开放条目，同样逐字保留。无论一个会话经历多少次压缩，更早压缩的回合都留在代理视野之外；只有那些保留的条目会随之增长。在未保存的会话里没有任何东西可以存储，因此更早的压缩会一直留在视野中。
+下次压缩时，再上一次会带 `L2` 这样的 ID 整体保存，agent 看到的是模型为所有更早压缩写的简短摘要，以及仍然生效的规则、状态与开放条目，同样逐字保留。无论一个会话经历多少次压缩，更早压缩的回合都留在 agent 视野之外；只有那些保留的条目会随之增长。在未保存的会话里没有任何东西可以存储，因此更早的压缩会一直留在视野中。
 
 fx 会检查每一条新增说明与条目，并在不删除的前提下标记：没有指明来源、引用了你没写过的话、给出在被压缩的回合与工具调用（以及其后的回合）中找不到的路径、长数字、版本或引用文本、提到不存在的 ID，或把失败的工具调用说成成功；模型跳过的回合，或缺失的更早压缩摘要，会被要求重做一次。只有当被压缩的会话会留下太少空间无法继续时，最长的文本才会被截取首尾，并各自指明保留完整内容的那个已保存回合。
 
-每个被压缩的回合带 `M3` 这样的 ID 逐字保存，每次工具调用连同模型看到的输入与输出、带 `T12` 这样 ID 的独立保存输出句柄，以及每个带 `L2` 这样 ID 的更早压缩。代理可以按文本搜索它们，或用 `read_tool_result` 按 ID 打开；一次搜索还会说明有多少条已保存记录包含它的全部文字，以及哪些最早、哪些最晚。
+每个被压缩的回合带 `M3` 这样的 ID 逐字保存，每次工具调用连同模型看到的输入与输出、带 `T12` 这样 ID 的独立保存输出句柄，以及每个带 `L2` 这样 ID 的更早压缩。agent 可以按文本搜索它们，或用 `read_tool_result` 按 ID 打开；一次搜索还会说明有多少条已保存记录包含它的全部文字，以及哪些最早、哪些最晚。
 
-自动压缩紧跟在对话之后发出，恰好在代理本该发送的位置，并使用相同设置，好让供应商复用已有的缓存。当该请求放不下或失败时，以及当你运行 `/compact` 立即压缩时，fx 会在模型最低推理档位上另发一次请求写出这些回合；单次请求装不下的回合按最旧优先，分成足够多次请求发出。若另一次请求失败或在 AI Gateway 上返回空结果，fx 会换用另一个供应商的模型重试一次。
+自动压缩紧跟在对话之后发出，恰好在 agent 本该发送的位置，并使用相同设置，好让供应商复用已有的缓存。当该请求放不下或失败时，以及当你运行 `/compact` 立即压缩时，fx 会在模型最低推理档位上另发一次请求写出这些回合；单次请求装不下的回合按最旧优先，分成足够多次请求发出。若另一次请求失败或在 AI Gateway 上返回空结果，fx 会换用另一个供应商的模型重试一次。
 
 自动压缩在请求达到模型可用输入的 80% 时开始。把 `~/.fx/settings.json` 中的 `auto_compact_percent` 设为 10 到 80 之间的任何值，或用 `FX_AUTO_COMPACT_PERCENT` 只对单次启动生效：
 
@@ -177,17 +177,17 @@ fx 会检查每一条新增说明与条目，并在不删除的前提下标记�
 { "auto_compact_percent": 60 }
 ```
 
-## 子代理
+## subagent
 
-v0.0.17 起，子代理可以和你并排工作：主代理把工作委派出去后会结束自己的回合，等子代理汇报时再开始下一回合。
+v0.0.17 起，subagent 可以和你并排工作：主 agent 把工作委派出去后会结束自己的回合，等 subagent 汇报时再开始下一回合。
 
-- 用 <kbd>↓</kbd> 或 <kbd>Ctrl+X</kbd> 打开代理列表，查看、搜索、切换与关闭代理；也可以切到任意子代理观察它、给它发消息、回答它的提问。
-- 每个子代理有自己的模型、推理力度、Fast 模式与权限模式，最多可嵌套两层；主代理每回合都能看到自己的子代理，并复用空闲的那些。
-- 子代理在列表与 `fx status` 里会标明用途，以及是失败、停止还是在等你。
-- `fx sessions --live` 列出打开的会话及其子代理；`fx session <id>/<agent>` 读取某个子代理的对话，`--tail <n>` 只看最后几轮。
+- 用 <kbd>↓</kbd> 或 <kbd>Ctrl+X</kbd> 打开 agent 列表，查看、搜索、切换与关闭 agent；也可以切到任意 subagent 观察它、给它发消息、回答它的提问。
+- 每个 subagent 有自己的模型、推理力度、Fast 模式与权限模式，最多可嵌套两层；主 agent 每回合都能看到自己的 subagent，并复用空闲的那些。
+- subagent 在列表与 `fx status` 里会标明用途，以及是失败、停止还是在等你。
+- `fx sessions --live` 列出打开的会话及其 subagent；`fx session <id>/<agent>` 读取某个 subagent 的对话，`--tail <n>` 只看最后几轮。
 - `fx --instances <n>` 与 `/launch` 可以在同一个窗口里跑多个 fx 实例。
 
-**Agent 配置**：在 `~/.fx/agents` 或 `.fx/agents` 里定义代理配置，可设置它的工具、MCP 服务器、模型与提示词；用 `fx --profile <name>` 在某个配置下启动一个会话。
+**Agent 配置**：在 `~/.fx/agents` 或 `.fx/agents` 里定义 agent 配置，可设置它的工具、MCP 服务器、模型与提示词；用 `fx --profile <name>` 在某个配置下启动一个会话。
 
 ## 会话
 
@@ -207,8 +207,8 @@ fx 可构建为原生二进制文件或 WebAssembly。嵌入 fx 的应用可以�
 
 | 接入面 | 用途 |
 | --- | --- |
-| `fx acp` | 将原生代理连接到编辑器及其他 Agent Client Protocol 客户端。 |
-| `createFxAgent()` | 借助 `fx-core.wasm` 将代理核心嵌入 JavaScript 宿主环境。 |
+| `fx acp` | 将原生 agent 连接到编辑器及其他 Agent Client Protocol 客户端。 |
+| `createFxAgent()` | 借助 `fx-core.wasm` 将 agent 核心嵌入 JavaScript 宿主环境。 |
 | `createFxTerminal()` | 借助 `fx-term.wasm` 嵌入交互式终端。 |
 
 ACP 客户端可以让自己的 MCP 工具在每个回合保持加载、引导正在运行的回合、提供会话系统提示、通过 ACP 连接提供 MCP 服务器，并为每个会话选择工作区。参见 [ACP 文档](https://fx.sh/docs/using-fx/acp)。
@@ -251,7 +251,7 @@ CLI 保存安装后，浏览器会返回 fx.sh 的确认页。该命令退出后
 
 fx 会加载这些扩展：
 
-- **Skills**：从 `.fx/skills`、`~/.fx/skills`，以及其他代理使用的目录（如 `.claude/skills`、`.agents/skills`）读取。模型只看到每个技能的名称与描述，需要时才读完整指令，因此装了很多技能也不占上下文（[skills](https://fx.sh/docs/capabilities/skills)）。
+- **Skills**：从 `.fx/skills`、`~/.fx/skills`，以及其他 agent 使用的目录（如 `.claude/skills`、`.agents/skills`）读取。模型只看到每个技能的名称与描述，需要时才读完整指令，因此装了很多技能也不占上下文（[skills](https://fx.sh/docs/capabilities/skills)）。
 - **MCP 服务器**：`/mcp add slack` 一条命令配好 Slack，`fx mcp` 在终端里管理服务器。服务器的工具 schema 只在模型查找时才加载（[MCP](https://fx.sh/docs/capabilities/mcp)）。同一配置文件里的 fx 会话共享同一个 stdio MCP 服务器，10 分钟没有调用就停掉，下次调用再启动；`"shared": false` 可以保持每会话一份。`fx mcp call TOOL` 能从 shell 命令里直接调用 MCP 工具。
 - **项目指令**：fx 遵循项目里的 `AGENTS.md`、覆盖子目录的嵌套 `AGENTS.md`，以及跨项目的 `~/.fx/AGENTS.md`（[project instructions](https://fx.sh/docs/configure-fx/project-instructions)）。
 
@@ -264,12 +264,12 @@ v0.0.17 用统一的 `toolbox` 工具取代了 `skill`、`capability_search` 与
 - `fx config` 列出、读取与修改设置；`fx ask --config key=value` 只对一次请求覆盖某个设置。
 - `fx completion bash|zsh|fish` 输出补全脚本。
 - `fx status --json` 给出配置与运行时信息，`fx doctor --json` 给出健康检查；两者都不会改动你的环境。
-- 想学 fx 的代理可以直接读 [fx.sh/llms.txt](https://fx.sh/llms.txt) 或整本 [llms-full.txt](https://fx.sh/llms-full.txt)，任意文档 URL 加上 `.md` 就是该页的 Markdown。
+- 想学 fx 的 agent 可以直接读 [fx.sh/llms.txt](https://fx.sh/llms.txt) 或整本 [llms-full.txt](https://fx.sh/llms-full.txt)，任意文档 URL 加上 `.md` 就是该页的 Markdown。
 - 每回合按 <kbd>Ctrl+T</kbd> 循环切换推理力度；设置里 `statusLine` / `notifications` 已改名为 `status_line` / `sound`。
 
 ## 文档
 
-阅读 [fx 文档](https://fx.sh/docs)。代理可以在任意页面 URL 后加 `.md` 读取 Markdown 版本，或获取 [llms-full.txt](https://fx.sh/llms-full.txt) 把全部内容放在一个文件里。
+阅读 [fx 文档](https://fx.sh/docs)。agent 可以在任意页面 URL 后加 `.md` 读取 Markdown 版本，或获取 [llms-full.txt](https://fx.sh/llms-full.txt) 把全部内容放在一个文件里。
 
 ## 从源码构建
 
@@ -286,11 +286,11 @@ zig build
 
 ## 版本变化（v0.0.14 → v0.0.18）
 
-- **v0.0.18**：子代理更可靠；工具视图改版，每次调用一行；供应商可以压缩长对话；回复按词流式格式化；配置了 MCP 服务器时 shell 命令快 3.1–4.8×。**破坏性变更**：移除 `fx setup` / `/setup`；`fx mcp --profile` 与 `/allowlist user|local` 移除（改用 `--global`、`global`、`workspace`）；不再读取 `statusLine` 与 `notifications`（改名为 `status_line` 与 `sound`）；`"*": "deny"` 与 `web_fetch` 的 `deny` / `ask` 现在作用于每一次 `web_fetch`；ACP 把内容过滤拦截的请求以 `stopReason: "refused"` 结束。
-- **v0.0.17**：子代理与你并排工作、可切换可对话、可嵌套两层；Token Pass 成为一等公民；`toolbox` 取代三个工具后工具定义小 48.0%、后续输入 82.0% 命中提示缓存；`fx config`、`fx completion`、`fx --instances`、`fx mcp call`、缓存保温、`FX_HOME` 与 Ctrl+T 切换推理力度等一大批 CLI 能力。
+- **v0.0.18**：subagent 更可靠；工具视图改版，每次调用一行；供应商可以压缩长对话；回复按词流式格式化；配置了 MCP 服务器时 shell 命令快 3.1–4.8×。**破坏性变更**：移除 `fx setup` / `/setup`；`fx mcp --profile` 与 `/allowlist user|local` 移除（改用 `--global`、`global`、`workspace`）；不再读取 `statusLine` 与 `notifications`（改名为 `status_line` 与 `sound`）；`"*": "deny"` 与 `web_fetch` 的 `deny` / `ask` 现在作用于每一次 `web_fetch`；ACP 把内容过滤拦截的请求以 `stopReason: "refused"` 结束。
+- **v0.0.17**：subagent 与你并排工作、可切换可对话、可嵌套两层；Token Pass 成为一等公民；`toolbox` 取代三个工具后工具定义小 48.0%、后续输入 82.0% 命中提示缓存；`fx config`、`fx completion`、`fx --instances`、`fx mcp call`、缓存保温、`FX_HOME` 与 Ctrl+T 切换推理力度等一大批 CLI 能力。
 - **v0.0.16**：token 用量少 41%，CLI 体积小 2.8%，libfx npm 下载体积小约 60%，可编辑最大 16 MiB 的文件。
 - **v0.0.15**：长对话内存占用降 70%；模型目录无需重启即可更新；会话存储更精简，恢复快 18%；新增 `/fork`。
-- **v0.0.14**：libfx 开箱即持久化，本地 / Vercel / 自建同一套 API；ChatGPT 或 Grok 订阅也能驱动云端代理；fx 迁到 Zig 0.17。
+- **v0.0.14**：libfx 开箱即持久化，本地 / Vercel / 自建同一套 API；ChatGPT 或 Grok 订阅也能驱动云端 agent；fx 迁到 Zig 0.17。
 
 ## 安全
 

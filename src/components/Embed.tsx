@@ -6,12 +6,12 @@ const SURFACES = [
   {
     icon: SquareTerminal,
     api: "fx acp",
-    desc: "将原生代理连接到编辑器及其他 Agent Client Protocol 客户端。",
+    desc: "将原生 agent 连接到编辑器及其他 Agent Client Protocol 客户端。",
   },
   {
     icon: FileCode2,
     api: "createFxAgent()",
-    desc: "借助 libfx（fx-core.wasm）将代理核心嵌入 JavaScript 宿主环境。",
+    desc: "借助 libfx（fx-core.wasm）将 agent 核心嵌入 JavaScript 宿主环境。",
   },
   {
     icon: MonitorSmartphone,

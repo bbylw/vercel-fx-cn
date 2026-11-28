@@ -139,7 +139,7 @@ export default function Models() {
               </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
                 <code className="font-mono">ultrafast_requested</code> 只表示“已请求”，不代表供应商一定按该层提供服务。
-                子代理继承父回合的请求；标题、审阅、压缩等后台调用不使用极速层。
+                subagent 继承父回合的请求；标题、审阅、压缩等后台调用不使用极速层。
               </p>
             </div>
 
