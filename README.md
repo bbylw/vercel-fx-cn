@@ -19,14 +19,6 @@ fx 生来就被设计成可嵌入、可扩展：脚本用 `fx ask` 调用它，�
 
 它是开源的（Apache-2.0）、模型无关（model-agnostic）的，状态为实验性。上游 CI 会拦住任何一条基准命令（如 `fx help`、`fx status --json`）在 Linux 上超过 2 ms 的提交，Apple silicon 的稳定版还要满足固定的体积上限。
 
-本仓库根目录就是这个站点（Vite + React）的源码，本文件是它的说明；站点内容根据上游 README 与 [fx.sh 文档](https://fx.sh/docs)整理，是非官方中文介绍页，对应上游 v0.0.18。
-
-```bash
-bun install
-bun run dev      # 本地预览
-bun run build    # 产物在 dist/
-```
-
 ## 主要特性
 
 - **小而快**：单二进制、无运行时依赖，基准命令 2 ms 的预算由上游 CI 强制执行。
@@ -292,7 +284,7 @@ zig build
 
 请用刚构建出来的 `./zig-out/bin/fx` 测试改动，因为 `PATH` 上的 `fx` 可能是旧版本。`zig build test` 跑单元测试；[`tests/e2e/`](https://github.com/vercel-labs/fx/tree/main/tests/e2e) 里的端到端测试通过 tmux 驱动构建出的二进制，需要 [Bun](https://bun.sh)。开发与贡献指南参见 [CONTRIBUTING.md](https://github.com/vercel-labs/fx/blob/main/CONTRIBUTING.md)。
 
-## 本页对应的版本变化（v0.0.14 → v0.0.18）
+## 版本变化（v0.0.14 → v0.0.18）
 
 - **v0.0.18**：子代理更可靠；工具视图改版，每次调用一行；供应商可以压缩长对话；回复按词流式格式化；配置了 MCP 服务器时 shell 命令快 3.1–4.8×。**破坏性变更**：移除 `fx setup` / `/setup`；`fx mcp --profile` 与 `/allowlist user|local` 移除（改用 `--global`、`global`、`workspace`）；不再读取 `statusLine` 与 `notifications`（改名为 `status_line` 与 `sound`）；`"*": "deny"` 与 `web_fetch` 的 `deny` / `ask` 现在作用于每一次 `web_fetch`；ACP 把内容过滤拦截的请求以 `stopReason: "refused"` 结束。
 - **v0.0.17**：子代理与你并排工作、可切换可对话、可嵌套两层；Token Pass 成为一等公民；`toolbox` 取代三个工具后工具定义小 48.0%、后续输入 82.0% 命中提示缓存；`fx config`、`fx completion`、`fx --instances`、`fx mcp call`、缓存保温、`FX_HOME` 与 Ctrl+T 切换推理力度等一大批 CLI 能力。
