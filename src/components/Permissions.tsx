@@ -20,7 +20,7 @@ const MODES = [
     icon: Unlock,
     name: "full-access",
     label: "完全放开",
-    desc: "禁用 fx 的权限检查，用 --full-access 或 FX_PERMISSION_MODE=full-access 开启。仅在你愿意失去整个容器时使用。",
+    desc: "禁用 fx 的权限检查，用 --full-access 或 FX_PERMISSION_MODE=full-access 开启。仅在你愿意失去整个容器时使用；改 ~/.fx/mcp.json 或权限设置仍需要你确认。",
   },
 ];
 
@@ -87,8 +87,9 @@ export default function Permissions() {
                 <span className="font-mono text-ink-2">n</span> 拒绝。授权范围精确等于提示里展示的内容——
                 <span className="font-mono text-ink-2">/permissions remember</span> 可存储确认过的精确规则，
                 <span className="font-mono text-ink-2">/permissions revoke</span> 按 ID 撤销，
-                <span className="font-mono text-ink-2">/allowlist global|workspace</span> 管理持久规则
-                （v0.0.18 起旧的 user / local 写法已移除）。
+                <span className="font-mono text-ink-2">/allowlist global|workspace</span> 管理持久规则。
+                即使是 full-access，编辑 <span className="font-mono text-ink-2">~/.fx/mcp.json</span> 或修改{" "}
+                <span className="font-mono text-ink-2">~/.fx/settings.json</span> 里的权限设置也需要你确认。
               </p>
             </div>
           </div>
@@ -163,6 +164,7 @@ export default function Permissions() {
                 权限决定命令「能不能跑」，沙箱决定它跑起来之后「能碰什么」。命令审批与扩大沙箱范围是两次独立的确认。
                 审查模型可按供应商配置：网关默认 openai/gpt-5.6-luna，Codex 用 gpt-5.6-luna，Grok 用 grok-4.5；
                 <code className="font-mono">FX_REVIEW_MODEL</code> 可单次覆盖。匹配到规则的调用不走模型审查。
+                v0.0.19 起，开启 <code className="font-mono">experimental.sandbox_execution</code> 后，shell 命令可以在 Vercel Sandbox 里运行。
               </p>
             </div>
           </div>

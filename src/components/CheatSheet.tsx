@@ -7,7 +7,10 @@ const COMMANDS = [
   { cmd: "/model · /effort · /fast", desc: "选择模型、推理力度与 Fast 模式" },
   { cmd: "/provider · /login · /logout", desc: "选择供应商与登录方式" },
   { cmd: "/agents", desc: "打开 agent 列表（也可用 ↓ 或 Ctrl+X）" },
-  { cmd: "/fork", desc: "在某条提示词之前分叉当前会话" },
+  { cmd: "/fork · /rename", desc: "在当前回合结束后分叉会话 / 重命名或自动生成标题" },
+  { cmd: "/theme", desc: "预览并切换内置主题与你自己的主题" },
+  { cmd: "/copy", desc: "复制最近回复里的命令、代码块或表格" },
+  { cmd: "/trust", desc: "批准当前文件夹 .mcp.json 里的 MCP 服务器" },
   { cmd: "/launch · /close", desc: "在同一窗口再开一个 fx 实例 / 关掉它" },
   { cmd: "/ultrafast", desc: "开关 / 查看 Ultrafast 极速层状态" },
   { cmd: "/permissions · /allowlist", desc: "切换权限模式 / 管理持久规则（global · workspace）" },
@@ -18,7 +21,7 @@ const COMMANDS = [
   { cmd: "/mcp · /skills", desc: "管理 MCP 服务器与技能" },
   { cmd: "/workspace", desc: "管理额外的工作区目录" },
   { cmd: "/undo", desc: "撤销最近一次被跟踪的文件操作" },
-  { cmd: "/usage · /credits", desc: "查看本地用量与网关余额" },
+  { cmd: "/usage · /credits", desc: "查看本地用量、Google AI Ultra 月额度与网关余额" },
   { cmd: "/status · /stats", desc: "运行状态 / 本次会话 token 与轮次" },
   { cmd: "/settings · /sound · /statusline", desc: "设置菜单 / 提示音 / 状态行" },
   { cmd: "/feedback · /trace", desc: "反馈表单 / 私有诊断 trace" },
@@ -35,6 +38,7 @@ const SHORTCUTS = [
   { keys: "ctrl+c", desc: "先清空草稿；草稿空时中断，再按退出" },
   { keys: "ctrl+o", desc: "打开回顾与完整转录，左右切换" },
   { keys: "ctrl+p", desc: "输入时打开模型选择器" },
+  { keys: "ctrl+g", desc: "升级并重启（空闲时自动重启；再按一次取消）" },
   { keys: "ctrl+l / cmd+k", desc: "清屏并保留会话内容" },
 ];
 
@@ -100,6 +104,7 @@ export default function CheatSheet() {
                 <span className="font-mono text-ink-2">/trace</span> 生成私有诊断 trace（JSON Lines），
                 可在 <span className="font-mono text-ink-2">fx.sh/share</span> 分享链接；其中会屏蔽拆行或折行切开的密钥。
                 安全问题请走 <span className="font-mono text-ink-2">fx.sh/contact</span>，不要开公开 issue。
+                v0.0.19 起可以用 <span className="font-mono text-ink-2">fx config set shortcuts.ctrl+f /fast</span> 绑定个人快捷键。
               </p>
             </div>
           </div>

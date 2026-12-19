@@ -16,7 +16,7 @@ export default function Context() {
               <span className="text-ink-3">但不会失忆</span>
             </>
           }
-          desc="上下文装不下时 fx 自动压缩，而原始记录逐字保留、可搜索、可按 ID 打开。"
+          desc="上下文装不下时 fx 自动压缩，原始记录逐字保留、可搜索、可按 ID 打开；没发出的草稿也不会丢。"
         />
 
         <div className="grid gap-5 lg:grid-cols-[1.05fr_1fr]">
@@ -59,9 +59,12 @@ export default function Context() {
             <article className="card-hover rounded-xl border border-line bg-surface p-6">
               <div className="mb-3 flex items-center gap-2.5">
                 <Layers className="h-4 w-4 text-accent" strokeWidth={1.75} />
-                <h3 className="text-[15px] font-semibold">额外工作区与目录权限</h3>
+                <h3 className="text-[15px] font-semibold">草稿、分叉与额外工作区</h3>
               </div>
               <p className="mb-3 text-[13px] leading-relaxed text-ink-3">
+                输入框里没发出的文字会在停止输入片刻后保存，崩溃、重启或关窗后恢复；发送失败可以改一改或重试。
+                <code className="font-mono text-ink-2">/fork</code> 可在当前回合结束后从这一轮分叉出一个新会话，
+                <code className="font-mono text-ink-2">/rename</code> 不带标题时会根据最近的消息生成标题。
                 一个主工作区之外，还能把其他目录加进来：永久保存，或只在本次运行用
                 <code className="font-mono text-ink-2">--add-dir</code>。
               </p>
@@ -114,10 +117,12 @@ export default function Context() {
                 <h3 className="text-[15px] font-semibold">主题与终端</h3>
               </div>
               <p className="mb-3 text-[13px] leading-relaxed text-ink-3">
-                内置 fx-dark 与 fx-light，跟随终端明暗。也可以把 VS Code 格式的主题放到
-                ~/.fx/themes/&lt;name&gt;.json。
+                自带四套命名主题，各含明暗变体；在 <code className="font-mono text-ink-2">/theme</code> 里移动即可预览整个终端，
+                回车保存、Esc 返回。也可以把 VS Code 格式的主题放到 ~/.fx/themes/&lt;name&gt;.json，
+                或用 <code className="font-mono text-ink-2">fx theme set &lt;name&gt;</code> 从命令行设置。
               </p>
               <div className="rounded-lg border border-line bg-bg-2 px-3.5 py-3 font-mono text-[11.5px] leading-relaxed">
+                <span className="text-accent">fx</span> theme set nord{"\n"}
                 <span className="text-accent">FX_THEME</span>=light{" "}
                 <span className="text-accent">fx</span>
                 {"\n"}
@@ -127,7 +132,8 @@ export default function Context() {
               </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
                 启动文件只执行一次并缓存结果，慢的 .zshrc 不会拖慢每一条命令；改过启动文件后 fx 会自动重载。
-                选中主题后，diff 标记与编辑计数也会带上颜色。
+                命令环境里会带上 AI_AGENT=fx，方便开发工具识别 fx。
+                <span className="text-ink-3">（示例主题名请以 /theme 列表为准。）</span>
               </p>
             </article>
           </div>

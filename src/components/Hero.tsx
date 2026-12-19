@@ -4,8 +4,8 @@ import Terminal from "./Terminal";
 
 const STATS = [
   { value: "2 ms", label: "基准命令上限（CI 强制）" },
-  { value: "48%", label: "内置工具定义更小" },
-  { value: "82%", label: "后续输入命中提示缓存" },
+  { value: "85%", label: "macOS 读 100 个文件少用内存" },
+  { value: "30×", label: "Linux 上更快重开 /resume" },
   { value: "Zig", label: "单二进制零依赖" },
 ];
 
@@ -32,7 +32,7 @@ export default function Hero() {
         <div className="reveal">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 py-1.5 pl-1.5 pr-4 text-xs text-ink-2">
             <span className="rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[11px] text-accent">
-              v0.0.18
+              v0.0.21
             </span>
             <span className="h-3 w-px bg-line-2" />
             <span>Vercel Labs · Apache-2.0</span>
@@ -50,7 +50,7 @@ export default function Hero() {
             fx 是用 Zig 编写的极简原生 coding agent：一个二进制，没有运行时。它的输出形态更像一只
             <span className="text-ink"> Unix shell</span>，而不是「终端里的 IDE」——
             对话留在 scrollback 里，可滚动、可搜索、可复制。
-            可登录 Vercel AI Gateway、ChatGPT / Grok 订阅或 Token Pass，也可接你自己的 OpenAI 兼容端点。
+            可登录 Vercel AI Gateway、Google AI Ultra 套餐或 Gemini API 密钥、ChatGPT / Grok 订阅，也可接你自己的 OpenAI 兼容端点。
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

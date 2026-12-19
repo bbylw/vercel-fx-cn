@@ -23,28 +23,28 @@ const FEATURES = [
   },
   {
     icon: Boxes,
-    title: "subagent 并排工作",
-    desc: "用 ↓ 或 Ctrl+X 打开 agent 列表：切换、对话、回答提问。每个 subagent 有自己的模型、力度与权限，最多嵌套两层。",
+    title: "更省内存，恢复更快",
+    desc: "macOS 上读 100 个文件后内存从 145 MiB 降到 21 MiB；Linux 上 1 万条已存会话重开 /resume 从 105 ms 降到 3.39 ms。",
   },
   {
     icon: SquareTerminal,
-    title: "工具视图，一次调用一行",
-    desc: "工具行显示文件名而非完整路径，相关调用合并成一行，失败的调用也能一行说完。",
+    title: "自动更新，崩溃自愈",
+    desc: "空闲时自动重启装上更新，Ctrl+G 可在回合中升级；崩溃或关窗后 fx -c 会以同一个回合继续。",
   },
   {
     icon: Zap,
-    title: "按词流式回复",
-    desc: "回复按词格式化抵达，首个词的中位延迟从 287.3 ms 降到 18.4 ms，不必等整段成形。",
+    title: "草稿不丢",
+    desc: "输入框里没发出的文字会保存下来，崩溃、重启或关窗后都能恢复；发送失败时可以改一改或重试。",
   },
   {
     icon: Cpu,
-    title: "MCP 下 Shell 快 3.1–4.8×",
-    desc: "配置了 MCP 服务器时，shell 命令快 3.1–4.8×；单个服务器的工具 schema 只在模型查找时加载。",
+    title: "内置四套主题",
+    desc: "v0.0.19 起自带四套命名主题，含明暗变体；在 /theme 里移动即可预览整个终端，回车保存。",
   },
   {
     icon: Image,
     title: "视觉与图片",
-    desc: "粘贴图片、fx ask --image、read_file 读取 PNG/JPEG/GIF/WebP，自动缩放而不改原文件。",
+    desc: "粘贴图片、fx ask --image、read_file 读取 PNG/JPEG/GIF/WebP；过大的 PNG 可改发缩小的 JPEG 副本，不动原文件。",
   },
   {
     icon: Blocks,
@@ -66,7 +66,7 @@ export default function Features() {
               <span className="text-ink-3">快即是优雅</span>
             </>
           }
-          desc="从工具定义到提示缓存，fx 在每一层都做减法：v0.0.17 把工具定义缩小 48.0%，后续输入 82.0% 命中提示缓存。"
+          desc="从内存占用到恢复速度，fx 在每一层都做减法：v0.0.21 让 macOS 上的文件读取内存减少 85%，/resume 重开快 30 倍。"
         />
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

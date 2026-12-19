@@ -3,10 +3,12 @@ import SectionHead from "./SectionHead";
 import CodeBlock from "./CodeBlock";
 
 const SIGN_IN = [
-  { cmd: "fx login", label: "Vercel AI Gateway", desc: "走 Vercel 账号，默认团队可用 fx teams 切换。" },
+  { cmd: "fx login vercel", label: "Vercel AI Gateway", desc: "走 Vercel 账号，默认团队可在终端里切换，不影响其他终端。" },
+  { cmd: "fx login vercel --api-key", label: "AI Gateway API 密钥", desc: "无账号时直接填密钥走网关计费。" },
+  { cmd: "fx login google", label: "Google AI Ultra 套餐", desc: "用 Google AI Ultra 套餐登录；/usage 与 fx usage 可查每月额度与重置时间。" },
+  { cmd: "fx login google --api-key", label: "Gemini API 密钥", desc: "用 Gemini API 密钥或 GEMINI_API_KEY；/provider 里也能直接选择。" },
   { cmd: "fx login codex", label: "ChatGPT 订阅", desc: "OpenAI Codex OAuth，直接用你的订阅额度。" },
   { cmd: "fx login grok", label: "Grok 订阅", desc: "xAI OAuth，模型列表取自订阅实时目录。" },
-  { cmd: "fx login vercel --api-key", label: "AI Gateway API 密钥", desc: "无账号时直接填密钥走网关计费；v0.0.18 起 fx setup 已移除。" },
 ];
 
 export default function Models() {
@@ -22,12 +24,12 @@ export default function Models() {
               <span className="text-ink-3">就是模型来源</span>
             </>
           }
-          desc="fx 不绑定任何一家供应商：网关、订阅、自建端点都行，还能指定 Gateway 背后的路由顺序。"
+          desc="fx 不绑定任何一家供应商：网关、Google AI Ultra / Gemini、ChatGPT / Grok 订阅、自建端点都行，还能指定 Gateway 背后的路由顺序。"
         />
 
         <div className="reveal overflow-hidden rounded-xl border border-line bg-surface">
           <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
-            <span className="text-sm font-semibold">四种登录方式</span>
+            <span className="text-sm font-semibold">六种登录方式</span>
             <span className="font-mono text-[11px] text-ink-3">fx login</span>
           </div>
           <div className="grid gap-px bg-line/60 sm:grid-cols-2">
@@ -162,7 +164,8 @@ export default function Models() {
                 <span className="text-ink-3">{"# 会话内：/credits · /model · /fast · /effort"}</span>
               </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-3">
-                默认模型是 Grok 4.7；Fast 模式仍是显式选择，不会自动开启。按 Ctrl+T 可以在会话里循环切换推理力度。
+                Fast 模式仍是显式选择，不会自动开启。按 Ctrl+T 可以在会话里循环切换推理力度。
+                网关额度或 Google AI Ultra 月额度用尽时，可以用另一个供应商重试同一条提示词。
               </p>
             </div>
 

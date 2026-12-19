@@ -8,7 +8,7 @@ const CAPS = [
     title: "Skills 技能",
     desc: "一个目录加一份 SKILL.md。启动时只发现元数据，指令在你或 agent 调用它时才进入上下文。",
     points: [
-      "从 .fx/skills、~/.fx/skills 与 .claude/skills、.agents/skills 读取",
+      "从 .fx/skills、~/.fx/skills 与 .agents/skills、~/.agents/skills 读取；不再读 .claude/skills",
       "模型只看到名称与描述，需要时才读完整指令，不占上下文",
       "/skills 交互式目录浏览，$ 直接搜索并插入提示词",
     ],
@@ -116,11 +116,12 @@ export default function Capabilities() {
         </div>
 
         <p className="reveal mt-8 text-center text-[13px] text-ink-3">
-          v0.0.17 用统一的 <code className="font-mono text-ink-2">toolbox</code> 工具取代了 skill、capability_search 与 mcp_select_tool，
-          于是每次请求发送的工具集都一致，提示缓存命中率从 61.3% 升到 82.0%。
+          v0.0.21 起，skills 只从 <code className="font-mono text-ink-2">.fx/skills</code>、{" "}
+          <code className="font-mono text-ink-2">~/.fx/skills</code> 与 Agent Skills 标准目录{" "}
+          <code className="font-mono text-ink-2">.agents/skills</code>、{" "}
+          <code className="font-mono text-ink-2">~/.agents/skills</code> 加载，不再读取其他工具的目录。
           <span className="mx-1.5 font-mono text-ink-3/60">·</span>
-          <code className="font-mono text-ink-2">fx status</code> 与{" "}
-          <code className="font-mono text-ink-2">fx doctor</code> 会在不启动服务器的情况下报告无效的受信任 MCP 配置。
+          <code className="font-mono text-ink-2">AGENTS.md</code> 改动会在下一回合热加载，无需重启。
         </p>
       </div>
     </section>

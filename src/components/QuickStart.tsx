@@ -5,18 +5,18 @@ const STEPS = [
   {
     step: "01",
     title: "安装并登录",
-    desc: "安装脚本会把 fx 放入 ~/.local/bin。然后选一种登录：Vercel AI Gateway、ChatGPT 订阅、Grok 订阅，或直接填 AI Gateway API 密钥（v0.0.18 起 fx setup 已移除）。",
+    desc: "安装脚本会把 fx 放入 ~/.local/bin。然后选一种登录：Vercel AI Gateway、Google AI Ultra 套餐、Gemini API 密钥、ChatGPT 或 Grok 订阅。",
     code: (
       <>
         <span className="text-accent">curl</span> -fsSL https://fx.sh/setup.sh | bash
         {"\n\n"}
         <span className="text-accent">fx</span> login{" "}
-        <span className="text-ink-3">{"# vercel · codex · grok"}</span>
+        <span className="text-ink-3">{"# vercel · google · codex · grok"}</span>
         {"\n"}
-        <span className="text-accent">fx</span> login vercel --api-key
+        <span className="text-accent">fx</span> login google --api-key
         {"\n"}
-        <span className="text-accent">fx</span> doctor{" "}
-        <span className="text-ink-3">{"# 体检环境"}</span>
+        <span className="text-accent">fx</span> doctor --all{" "}
+        <span className="text-ink-3">{"# 检查全部环境"}</span>
       </>
     ),
     title2: "bash",
@@ -47,8 +47,8 @@ const STEPS = [
         <span className="text-accent">fx</span> ask{" "}
         <span className="text-amber">"explain the changes in this repository"</span>
         {"\n"}
-        <span className="text-accent">fx</span> ask --json --image shot.png{" "}
-        <span className="text-amber">"what's wrong here?"</span>
+        <span className="text-accent">fx</span> ask --json{" "}
+        <span className="text-amber">"summarize the failing tests"</span> | jq -r .final_output
       </>
     ),
     title2: "bash",
@@ -69,7 +69,7 @@ export default function QuickStart() {
               <span className="text-ink-3">从零到第一个回合</span>
             </>
           }
-          desc="fx 默认以 auto 权限模式启动：日常操作直接执行，其余动作先经模型审查，未解决的才弹给你确认。"
+          desc="fx 默认以 auto 权限模式启动：日常操作直接执行，其余动作先经模型审查，检查发现问题就扣住；空闲时还会自动升级。"
         />
 
         <div className="grid gap-5 lg:grid-cols-3">
@@ -96,7 +96,7 @@ export default function QuickStart() {
             <span className="font-mono text-xs text-accent">TIP</span>
             <p className="flex-1 text-[13.5px] leading-relaxed text-ink-2">
               中断当前回合按 <Kbd>esc</Kbd> 或 <Kbd>ctrl+c</Kbd>；<Kbd>ctrl+o</Kbd> 打开回顾与完整转录；
-              <Kbd>↓</Kbd> 或 <Kbd>ctrl+x</Kbd> 打开 agent 列表，<Kbd>ctrl+t</Kbd> 切换推理力度。输入 <Kbd>/</Kbd> 即可浏览全部命令。
+              <Kbd>↓</Kbd> 或 <Kbd>ctrl+x</Kbd> 打开 agent 列表，<Kbd>ctrl+t</Kbd> 切换推理力度，<Kbd>ctrl+g</Kbd> 升级并重启（第二次取消）。输入 <Kbd>/</Kbd> 即可浏览全部命令。
             </p>
           </div>
         </div>

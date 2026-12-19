@@ -15,6 +15,7 @@ const DOC_LINKS = [
 const RES_LINKS = [
   { label: "GitHub 仓库", href: "https://github.com/vercel-labs/fx" },
   { label: "更新日志", href: "https://fx.sh/changelog" },
+  { label: "示例（Node.js / 浏览器 / Next.js / Nuxt）", href: "https://github.com/vercel-labs/fx/tree/main/examples" },
   { label: "libfx（npm）", href: "https://www.npmjs.com/package/libfx" },
   { label: "文档给 agent 读（llms.txt）", href: "https://fx.sh/llms.txt" },
   { label: "反馈与安全披露", href: "https://fx.sh/contact" },
@@ -121,7 +122,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-[12px] text-ink-3 sm:flex-row">
-          <span>非官方中文介绍页 · 内容对应上游 v0.0.18 · Vercel Labs 出品</span>
+          <span>非官方中文介绍页 · 内容对应上游 v0.0.21 · Vercel Labs 出品</span>
           <span className="font-mono">界面音效来自 cuelume</span>
         </div>
       </div>
